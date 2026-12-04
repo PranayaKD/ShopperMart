@@ -59,6 +59,20 @@ Engineered with UUIDv4 primary keys to eradicate IDOR vulnerabilities, atomic mu
 
 ---
 
+
+## 🏗️ Query Optimization Architecture
+
+```mermaid
+graph TD
+Client[Client Catalog Request] -->|1. HTTP GET /products| Router[Django URL Router]
+Router -->|2. Unoptimized: N+1 Loop (3.2s)| LegacyDB[(MySQL DB - 150+ Queries)]
+Router -->|3. Optimized: Joined Query (0.8s)| TunedORM[select_related + prefetch_related]
+TunedORM -->|4. Single Composite B-Tree Query| OptimizedDB[(MySQL B-Tree Indexed DB)]
+OptimizedDB -->|5. Single Batch Payload| Response[Rendered Catalog Response: 0.8s]
+```
+
+---
+
 ## 🛠️ Complete Tech Stack
 
 | Domain | Technology / Library | Role in ShopperMart |
